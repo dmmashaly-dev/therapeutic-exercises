@@ -1,0 +1,84 @@
+/* Interactive first page: login beside a 3D book, animated numbers, feature tiles, chapter preview. */
+#homeTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin:26px 0 8px}
+#homeTop>.card.gold{margin:0!important;max-width:none!important;width:100%;box-sizing:border-box}
+#homeTop .loginHead .lg{display:none}  /* the stage already shows the book; keep the card compact */
+.stage{position:relative;perspective:1100px;display:flex;justify-content:center;align-items:center;min-height:430px;
+  background:radial-gradient(circle at 50% 45%,rgba(201,162,74,.22),transparent 62%)}
+.book{position:relative;width:min(300px,70%);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.book img{width:100%;height:100%;object-fit:cover;border-radius:10px 20px 20px 10px;display:block;background:#fff;
+  box-shadow:-10px 0 0 -2px #d9dfe6,-14px 6px 0 -4px #b9c4cf,0 30px 50px rgba(8,42,70,.35)}
+.book::before{content:"";position:absolute;inset:0;border-radius:10px 20px 20px 10px;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);mix-blend-mode:soft-light;
+  transform:translateZ(1px)}
+.book .shine{position:absolute;inset:0;border-radius:10px 20px 20px 10px;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .25s}
+.stage:hover .shine{opacity:1}
+.chipF{position:absolute;z-index:4;background:var(--surface);color:var(--head);border:1px solid var(--line);border-radius:999px;
+  padding:9px 15px;font-weight:700;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;animation:bob 4.5s ease-in-out infinite}
+.chipF:nth-of-type(1){top:10%;inset-inline-start:2%} .chipF:nth-of-type(2){top:44%;inset-inline-end:0;animation-delay:-1.5s}
+.chipF:nth-of-type(3){bottom:8%;inset-inline-start:6%;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.stageHint{position:absolute;bottom:-4px;left:0;right:0;text-align:center;color:var(--muted);font-size:12.5px}
+
+/* numbers */
+#homeStats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 12px;text-align:center;box-shadow:var(--shadow);
+  transition:transform .2s}
+.num:hover{transform:translateY(-4px)}
+.num b{display:block;font-size:40px;line-height:1.1;color:var(--navy);font-weight:800}
+html[data-theme="dark"] .num b{color:var(--gold2)}
+.num span{color:var(--muted);font-weight:600;font-size:14px}
+
+/* feature tiles */
+#homeTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 26px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:20px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s;color:var(--text)}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 40px rgba(15,58,92,.16)}
+.tile .ti{font-size:30px;display:block;margin-bottom:8px}
+.tile h3{margin:0 0 4px;font-size:17px;color:var(--head)}
+.tile p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.tile .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .3s,margin .3s;font-size:14px;color:var(--text);line-height:1.7}
+.tile[aria-expanded="true"] .more{max-height:200px;opacity:1;margin-top:10px}
+.tile[aria-expanded="true"]{border-color:var(--gold)}
+
+/* chapter cards on the home page are clickable */
+#toc .chapCard{cursor:pointer}
+#toc .chapCard::after{content:attr(data-hint);position:absolute;inset-inline:0;bottom:0;text-align:center;font-size:12.5px;font-weight:700;
+  color:#fff;background:linear-gradient(0deg,rgba(15,58,92,.92),rgba(15,58,92,0));padding:26px 8px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toc .chapCard{position:relative;overflow:hidden}
+#toc .chapCard:hover::after,#toc .chapCard:focus-visible::after{opacity:1}
+
+/* preview dialog */
+#chPrev{position:fixed;inset:0;z-index:130;background:rgba(5,20,32,.72);display:none;align-items:center;justify-content:center;padding:18px;
+  backdrop-filter:blur(3px)}
+#chPrev .box{background:var(--surface);color:var(--text);border-radius:24px;max-width:620px;width:100%;max-height:92vh;overflow:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .25s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+#chPrev .pic{height:200px;background-size:cover;background-position:center;border-radius:24px 24px 0 0;position:relative}
+#chPrev .pic::after{content:"";position:absolute;inset:0;border-radius:24px 24px 0 0;background:linear-gradient(0deg,rgba(7,38,63,.65),transparent 60%)}
+#chPrev .pic .tag{position:absolute;z-index:2;bottom:14px;inset-inline-start:18px;background:var(--gold);color:#2b1f00;border-radius:999px;padding:5px 14px;font-weight:800;font-size:14px}
+#chPrev .in{padding:22px 26px 26px}
+#chPrev h3{margin:0 0 6px;font-size:22px;color:var(--head)}
+#chPrev .meta{color:var(--muted);font-size:14px;margin-bottom:14px}
+#chPrev ul{margin:0 0 18px;padding:0;list-style:none}
+#chPrev li{padding:9px 0 9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+#chPrev li::before{content:"\2713";color:#fff;background:var(--navy);border-radius:50%;width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px}
+#chPrev .acts{display:flex;gap:10px;flex-wrap:wrap}
+#chPrev .x{position:absolute;z-index:3;top:12px;inset-inline-end:12px;background:rgba(255,255,255,.9)!important;color:#0f3a5c!important;border-radius:50%!important;width:40px;height:40px;padding:0!important;font-size:18px;box-shadow:none!important}
+
+@media(max-width:900px){
+  #homeTop{grid-template-columns:1fr}
+  .stage{min-height:360px;order:-1}
+  #homeStats,#homeTiles{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){.num b{font-size:32px}.chipF{font-size:12.5px;padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){.chipF{animation:none}.book{transition:none}}
+
+#homeTop>.card.gold>h2,#homeTop>.card.gold>p.muted{display:none}
+#homeTop>.card.gold{text-align:center;padding:30px 32px 34px;border-radius:24px}
+#homeTop>.card.gold::before{display:none}
+
+html[data-theme="dark"] .tile{background:var(--surface);box-shadow:var(--shadow)}
+html[data-theme="dark"] .tile:hover{background:var(--surface2)}
+@media(max-width:600px){.chipF{display:none}}
+@media(hover:none){.stageHint{display:none}}

@@ -99,6 +99,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="campus.css">
+<link rel="stylesheet" href="home.css">
 <script src="theme.js"></script>
 </head>
 <body>
@@ -250,6 +251,7 @@
 <script src="api.js"></script>
 <script src="reader.js"></script>
 <script src="lang.js"></script>
+<script src="home.js"></script>
 <script>
 var CHAPTER_PDFS = {ch1:'pdfs/Chapter-1-Introduction.pdf',ch2:'pdfs/Chapter-2-Range-of-Motion.pdf',ch3:'pdfs/Chapter-3-Stretching.pdf',ch4:'pdfs/Chapter-4-Mobilization.pdf',ch5:'pdfs/Chapter-5-Resistance.pdf',app1:'pdfs/Appendix-1-Positions.pdf',app2:'pdfs/Appendix-2-Assignments.pdf'};
 var IMG = {"cover": "assets/img/cover_cover.jpg", "ch1a": "assets/img/cover_ch1a.jpg", "ch2a": "assets/img/cover_ch2a.jpg", "ch2b": "assets/img/cover_ch2b.jpg", "ch2c": "assets/img/cover_ch2c.jpg", "ch3a": "assets/img/cover_ch3a.jpg", "ch3b": "assets/img/cover_ch3b.jpg", "ch3c": "assets/img/cover_ch3c.jpg", "ch4a": "assets/img/cover_ch4a.jpg", "ch4b": "assets/img/cover_ch4b.jpg", "ch4c": "assets/img/cover_ch4c.jpg", "ch5a": "assets/img/cover_ch5a.jpg", "ch5b": "assets/img/cover_ch5b.jpg", "ch5c": "assets/img/cover_ch5c.jpg", "app1a": "assets/img/cover_app1a.jpg", "app1b": "assets/img/cover_app1b.jpg", "app1c": "assets/img/cover_app1c.jpg", "app2a": "assets/img/cover_app2a.jpg"};
@@ -372,7 +374,6 @@ function renderCalendar(){
 renderCalendar();
 
 
-document.addEventListener("keydown",function(e){ if(e.key==="Enter" && document.activeElement && document.activeElement.id==="code") doLogin(); });
 function doLogin(){
   var code = document.getElementById('code').value.trim();
   if(!code){ document.getElementById('loginErr').textContent='Enter your code first.'; return; }

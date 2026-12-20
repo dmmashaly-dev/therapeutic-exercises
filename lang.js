@@ -261,8 +261,11 @@
     Object.keys(label).forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('aria-label', label[id][lang === 'ar' ? 1 : 0]); });
     document.title = lang === 'ar' ? 'التمارين العلاجية — كليات بريدة' : 'Therapeutic Exercises — Buraydah Colleges';
     if (window.refreshThemeLabel) window.refreshThemeLabel();
+    if (window.refreshHome) window.refreshHome();
     setTimeout(function () { busy = false; }, 0);
   };
+  window.trText = function (s) { return getLang() === 'ar' ? t(s) : s; };
+  window.getUiLang = getLang;
   window.toggleLang = function () { setLang(getLang() === 'ar' ? 'en' : 'ar'); window.applyLang(); };
 
   function watch() {
