@@ -151,13 +151,13 @@
     [/^🎬 (\d+) videos$/, function (m) { return '🎬 ' + m[1] + ' فيديو'; }],
     [/^📝 Test: (\d+) questions$/, function (m) { return '📝 الاختبار: ' + m[1] + ' سؤال'; }],
     [/^Attempts: (\d+)$/, function (m) { return 'المحاولات: ' + m[1]; }],
-    [/^Best: (.+)$/, function (m) { return 'الأفضل: ' + m[1]; }],
+    [/^Best: ([^·]+)$/, function (m) { return 'الأفضل: ' + m[1]; }],
     [/^✓ Passed · (.+)$/, function (m) { return '✓ ناجح · ' + m[1]; }],
     [/^Welcome, (.+)$/, function (m) { return 'مرحباً، ' + m[1]; }],
-    [/^Academic number: (.+)$/, function (m) { return 'الرقم الأكاديمي: ' + m[1]; }],
-    [/^Pass mark for every chapter test: (.+)$/, function (m) { return 'درجة النجاح في كل اختبار فصل: ' + m[1]; }],
-    [/^Your study time in this chapter: (.+)$/, function (m) { return 'وقت دراستك في هذا الفصل: ' + time(m[1]); }],
-    [/^Best test score: (.+)$/, function (m) { return 'أفضل درجة في الاختبار: ' + m[1]; }],
+    [/^Academic number: ([^·]+)$/, function (m) { return 'الرقم الأكاديمي: ' + m[1]; }],
+    [/^Pass mark for every chapter test: ([^·]+)$/, function (m) { return 'درجة النجاح في كل اختبار فصل: ' + m[1]; }],
+    [/^Your study time in this chapter: ([^·]+)$/, function (m) { return 'وقت دراستك في هذا الفصل: ' + time(m[1]); }],
+    [/^Best test score: ([^·]+)$/, function (m) { return 'أفضل درجة في الاختبار: ' + m[1]; }],
     [/^You are now in Week (\d+) of 19 — Second Semester$/, function (m) { return 'أنت الآن في الأسبوع ' + m[1] + ' من 19 — الفصل الدراسي الثاني'; }],
     [/^Second Semester starts (.+) \(Week 1\)$/, function (m) { return 'يبدأ الفصل الدراسي الثاني ' + dates(m[1]) + ' (الأسبوع 1)'; }],
     [/^Next: (.+)$/, function (m) { return 'التالي: ' + t(m[1]); }],
@@ -221,7 +221,7 @@
   var nativeAlert = window.alert ? window.alert.bind(window) : null;
   if (nativeAlert) window.alert = function (m) { nativeAlert(getLang() === 'ar' && MSG[m] ? MSG[m] : m); };
 
-  function getLang() { try { return localStorage.getItem(KEY) === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; } }
+  function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
   function setLang(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
   function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
 
@@ -242,6 +242,7 @@
       if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.id === 'langBtn' || p.id === 'themeBtn') return;
       if (skipA && skipA.contains(node)) return;
       if (!node.nodeValue.trim()) return;
+      if (p.closest && p.closest('[data-nt]')) return;
       var inQuiz = skipB && skipB.contains(node);
       if (lang === 'ar') {
         if (node._en === undefined) {
