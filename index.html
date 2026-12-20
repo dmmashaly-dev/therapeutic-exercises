@@ -94,6 +94,7 @@
   footer a{color:#bfe0f5;text-decoration:none} footer .title{color:#7fe3d2}
   @media(max-width:760px){.hero{grid-template-columns:1fr}header h1{font-size:36px}.coverCard{max-width:340px;margin:0 auto}}
 </style>
+<link rel="stylesheet" href="reader.css">
 </head>
 <body>
 <header>
@@ -144,10 +145,10 @@
     </div>
 
     <div class="card gold">
-      <h2>🔐 Sign In — Student / Instructor</h2>
-      <p class="muted">Enter your personal code. Students and the instructor use this same box.</p>
+      <h2>🔐 Student Sign-In</h2>
+      <p class="muted">Enter the personal code given to you by your instructor.</p>
       <div class="login">
-        <input id="code" placeholder="YOUR CODE" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()">
+        <input id="code" placeholder="YOUR CODE" autocomplete="off">
         <button onclick="doLogin()">Sign In</button>
       </div>
       <p id="loginErr" class="err"></p>
@@ -169,6 +170,16 @@
       <h2>🗓️ Academic Calendar — Second Semester 1448/1449 AH</h2>
       <p class="muted">19 study weeks · 17 January – 24 June 2027 · Final exams in Week 19 (20–24 June 2027).</p>
       <div style="overflow-x:auto"><table class="cal" id="calTable"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>👨‍🏫 Instructor / Admin Sign-In</h2>
+      <p class="muted">For Dr. Mohamed Mashaly only — student statistics, study time and test results.</p>
+      <div class="login">
+        <input id="adminCode" placeholder="ADMIN CODE" autocomplete="off">
+        <button onclick="doAdminLogin()">Admin Sign In</button>
+      </div>
+      <p id="adminErr" class="err"></p>
     </div>
   </section>
 
@@ -202,7 +213,7 @@
       <p class="muted" id="chMeta"></p>
       <p id="chPdf"></p>
       <div class="tabs"><button id="tabText" class="active" onclick="showPane('text')">📄 النص والصور</button><button id="tabPdf" onclick="showPane('pdf')">📖 صفحات الكتاب PDF</button></div><div id="chPdfViewer" style="display:none"></div><div id="chVideos"></div>
-      <div id="chTextPane"><div class="content" id="chContent"></div></div>
+      <div id="chTextPane"><div class="rbar"><span class="muted" id="rcount"></span><span class="rctl">Text size <button type="button" class="ghost" id="rfsm" aria-label="Smaller text">A−</button><button type="button" class="ghost" id="rfsp" aria-label="Larger text">A+</button></span></div><div class="reader"><nav id="chToc" class="rtoc" aria-label="Chapter outline"></nav><div class="content" id="chContent"></div></div></div>
       <div id="chWritten"></div>
       <div id="chQuizBox" style="margin-top:24px"></div>
     </div>
@@ -242,6 +253,8 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="api.js"></script>
+<script src="reader.js"></script>
+<script src="lang.js"></script>
 <script>
 var CHAPTER_PDFS = {ch1:'pdfs/Chapter-1-Introduction.pdf',ch2:'pdfs/Chapter-2-Range-of-Motion.pdf',ch3:'pdfs/Chapter-3-Stretching.pdf',ch4:'pdfs/Chapter-4-Mobilization.pdf',ch5:'pdfs/Chapter-5-Resistance.pdf',app1:'pdfs/Appendix-1-Positions.pdf',app2:'pdfs/Appendix-2-Assignments.pdf'};
 var IMG = {"cover": "assets/img/cover_cover.jpg", "ch1a": "assets/img/cover_ch1a.jpg", "ch2a": "assets/img/cover_ch2a.jpg", "ch2b": "assets/img/cover_ch2b.jpg", "ch2c": "assets/img/cover_ch2c.jpg", "ch3a": "assets/img/cover_ch3a.jpg", "ch3b": "assets/img/cover_ch3b.jpg", "ch3c": "assets/img/cover_ch3c.jpg", "ch4a": "assets/img/cover_ch4a.jpg", "ch4b": "assets/img/cover_ch4b.jpg", "ch4c": "assets/img/cover_ch4c.jpg", "ch5a": "assets/img/cover_ch5a.jpg", "ch5b": "assets/img/cover_ch5b.jpg", "ch5c": "assets/img/cover_ch5c.jpg", "app1a": "assets/img/cover_app1a.jpg", "app1b": "assets/img/cover_app1b.jpg", "app1c": "assets/img/cover_app1c.jpg", "app2a": "assets/img/cover_app2a.jpg"};
@@ -285,7 +298,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
 function fmtTime(sec){ sec=Math.round(sec||0); var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60);
   return h ? h+'h '+m+'m' : m+'m'; }
 function loading(on){ document.getElementById('loading').style.display = on?'block':'none'; }
-function show(id){ setTimeout(applyLang,50); ['home','dash','chapterView','admin'].forEach(function(x){
+function show(id){ setTimeout(applyLang,50); if(id!=='chapterView' && window.hideReaderProgress) hideReaderProgress(); ['home','dash','chapterView','admin'].forEach(function(x){
   document.getElementById(x).style.display = (x===id?'block':'none'); }); window.scrollTo(0,0); }
 function renderLinks(elId, links){
   document.getElementById(elId).innerHTML = (links||[]).map(function(l){
@@ -459,14 +472,7 @@ function openChapter(id){
           (vid?'<img src="https://img.youtube.com/vi/'+vid+'/hqdefault.jpg" alt="">':'')+
           '<div><b>'+esc(v[0])+'</b><br><small>'+esc(v[1])+' · Watch on YouTube</small></div></a>';
       }).join('')+'</div>' : '';
-    document.getElementById('chContent').innerHTML = r.blocks.map(function(b){
-      if(b.t==='page') return '<span class="pageMark">📄 '+esc(b.x)+'</span>';
-      if(b.t==='img') return '<figure class="bookImg"><img loading="lazy" src="'+b.x+'" alt="" '+
-        'onclick="window.open(this.src)"><figcaption>'+esc(b.cap||'')+' — tap to enlarge</figcaption></figure>';
-      if(b.t==='h') return '<h3>'+esc(b.x)+'</h3>';
-      if(b.t==='li') return '<li>'+esc(b.x)+'</li>';
-      return '<p>'+esc(b.x)+'</p>';
-    }).join('');
+    renderReader(r.blocks);
     document.getElementById('chWritten').innerHTML = r.writtenReview.length ?
       '<h3>Written Review Questions</h3><ol>'+r.writtenReview.map(function(q){
         return '<li>'+esc(q)+'</li>'; }).join('')+'</ol>' : '';
@@ -581,23 +587,4 @@ function renderAdmin(d){
 }
 </script>
 </body>
-</html>function applyLang(){
-  document.documentElement.lang = LANG;
-  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
-  document.getElementById('langBtn').textContent = LANG==='en' ? '🌐 العربية' : '🌐 English';
-  var keys=Object.keys(I18N).sort(function(a,b){return b.length-a.length;});
-  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(function(n){
-    if(n.parentElement && (n.parentElement.closest('#chContent') || n.parentElement.id==='langBtn' || n.parentElement.tagName==='SCRIPT')) return;
-    if(n._orig===undefined) n._orig=n.nodeValue;
-    var out=n._orig;
-    if(LANG==='ar'){ keys.forEach(function(k){ if(out.indexOf(k)>-1) out=out.split(k).join(I18N[k]); }); }
-    n.nodeValue=out;
-  });
-  document.querySelectorAll('input[placeholder]').forEach(function(el){
-    if(!el._ph) el._ph=el.placeholder;
-    el.placeholder=(LANG==='ar' && I18N[el._ph])?I18N[el._ph]:el._ph;
-  });
-}
-
+</html>
