@@ -7,9 +7,15 @@
     if (!v) v = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', v);
     var b = document.getElementById('themeBtn');
-    if (b) { b.textContent = v === 'dark' ? '\u2600\uFE0F Light' : '\uD83C\uDF19 Dark'; b.setAttribute('aria-pressed', v === 'dark'); }
+    if (b) {
+      var ar = false; try { ar = localStorage.getItem('te_lang') === 'ar'; } catch (e) {}
+      var txt = v === 'dark' ? (ar ? '\u2600\uFE0F \u0641\u0627\u062A\u062D' : '\u2600\uFE0F Light') : (ar ? '\uD83C\uDF19 \u062F\u0627\u0643\u0646' : '\uD83C\uDF19 Dark');
+      if (b.textContent !== txt) b.textContent = txt;
+      b.setAttribute('aria-pressed', v === 'dark');
+    }
   }
   apply(get());   /* set early to avoid a flash */
+  window.refreshThemeLabel = function () { apply(get()); };
 
   function init() {
     var lang = document.getElementById('langBtn');
