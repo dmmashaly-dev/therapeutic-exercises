@@ -144,10 +144,10 @@
     </div>
 
     <div class="card gold">
-      <h2>🔐 Student Sign-In</h2>
-      <p class="muted">Enter the personal code given to you by your instructor.</p>
+      <h2>🔐 Sign In — Student / Instructor</h2>
+      <p class="muted">Enter your personal code. Students and the instructor use this same box.</p>
       <div class="login">
-        <input id="code" placeholder="YOUR CODE" autocomplete="off">
+        <input id="code" placeholder="YOUR CODE" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()">
         <button onclick="doLogin()">Sign In</button>
       </div>
       <p id="loginErr" class="err"></p>
@@ -169,16 +169,6 @@
       <h2>🗓️ Academic Calendar — Second Semester 1448/1449 AH</h2>
       <p class="muted">19 study weeks · 17 January – 24 June 2027 · Final exams in Week 19 (20–24 June 2027).</p>
       <div style="overflow-x:auto"><table class="cal" id="calTable"></table></div>
-    </div>
-
-    <div class="card">
-      <h2>👨‍🏫 Instructor / Admin Sign-In</h2>
-      <p class="muted">For Dr. Mohamed Mashaly only — student statistics, study time and test results.</p>
-      <div class="login">
-        <input id="adminCode" placeholder="ADMIN CODE" autocomplete="off">
-        <button onclick="doAdminLogin()">Admin Sign In</button>
-      </div>
-      <p id="adminErr" class="err"></p>
     </div>
   </section>
 
@@ -591,4 +581,23 @@ function renderAdmin(d){
 }
 </script>
 </body>
-</html>
+</html>function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = LANG==='en' ? '🌐 العربية' : '🌐 English';
+  var keys=Object.keys(I18N).sort(function(a,b){return b.length-a.length;});
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(n.parentElement && (n.parentElement.closest('#chContent') || n.parentElement.id==='langBtn' || n.parentElement.tagName==='SCRIPT')) return;
+    if(n._orig===undefined) n._orig=n.nodeValue;
+    var out=n._orig;
+    if(LANG==='ar'){ keys.forEach(function(k){ if(out.indexOf(k)>-1) out=out.split(k).join(I18N[k]); }); }
+    n.nodeValue=out;
+  });
+  document.querySelectorAll('input[placeholder]').forEach(function(el){
+    if(!el._ph) el._ph=el.placeholder;
+    el.placeholder=(LANG==='ar' && I18N[el._ph])?I18N[el._ph]:el._ph;
+  });
+}
+
