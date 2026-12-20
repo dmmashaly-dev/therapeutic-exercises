@@ -1,0 +1,50 @@
+/* Book reading view: side outline, comfortable text column, definitions, figures, progress. */
+#rprog{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:80;display:none;pointer-events:none}
+#rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .12s linear}
+.rbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.rbar .rctl{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.rbar button{padding:8px 14px;font-size:15px;min-width:44px;min-height:44px}
+.reader{display:flex;gap:28px;align-items:flex-start}
+.rtoc{flex:0 0 270px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;
+  border:1px solid #dbe7f0;border-radius:16px;padding:12px 8px;box-shadow:0 4px 16px rgba(8,42,70,.06)}
+.rtoc .rt{font-weight:800;color:var(--navy);padding:6px 12px 10px;font-size:15px}
+.rtoc summary{display:none}
+.rtoc a{display:block;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.rtoc a:hover{background:#eef5fa}
+.rtoc a.l3{padding-inline-start:28px;font-size:13px;color:var(--muted)}
+.rtoc a[aria-current="true"]{background:#e3f3ef;color:var(--navy);font-weight:700;box-shadow:inset 3px 0 0 var(--teal)}
+[dir="rtl"] .rtoc a[aria-current="true"]{box-shadow:inset -3px 0 0 var(--teal)}
+.reader .content{flex:1;min-width:0;max-width:780px;font-size:var(--rfs,17px);line-height:1.85}
+.reader .content p{font-size:1em;line-height:1.85;margin:0 0 1.05em}
+.reader .content h2{font-size:1.6em;line-height:1.25;margin:1.7em 0 .55em;padding-bottom:.3em;border-bottom:2px solid #e3ecf3;color:var(--navy);scroll-margin-top:16px}
+.reader .content h2:first-child{margin-top:.2em}
+.reader .content h3{font-size:1.2em;margin:1.5em 0 .4em;padding:0;background:none;border:0;color:var(--blue);scroll-margin-top:16px}
+.reader .content h4{font-size:1em;margin:1.3em 0 .3em;color:#0b7c6e;letter-spacing:.2px;scroll-margin-top:16px}
+.reader .content ul.rl{margin:.5em 0 1.15em;padding-inline-start:1.3em}
+.reader .content ul.rl li{line-height:1.75;margin:.4em 0}
+.reader .content li.term{list-style:none;margin:.7em 0 .7em -1.3em;padding:12px 16px;background:#f3f9fb;border:1px solid #dcebf2;border-radius:14px}
+[dir="rtl"] .reader .content li.term{margin-left:0;margin-right:-1.3em}
+.reader .content .tb{display:block;color:var(--navy);margin-bottom:2px}
+.reader .content p .lead{color:var(--navy)}
+.reader .content .pg{display:flex;justify-content:flex-end;margin:1.6em 0 .4em;font-size:12px;color:var(--muted)}
+.reader .content .pg span{border:1px solid #d7e5ef;background:#fff;border-radius:999px;padding:2px 11px}
+.reader .content .figrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:20px 0}
+.reader .content figure.bookImg{margin:0;flex:1 1 200px;max-width:100%;text-align:center}
+.reader .content figure.bookImg img{max-width:100%;max-height:440px;width:auto;border-radius:14px;box-shadow:0 6px 20px rgba(8,42,70,.16);cursor:zoom-in;background:#fff}
+.reader .content figure.bookImg img:focus-visible,.rtoc a:focus-visible,.rbar button:focus-visible{outline:3px solid rgba(18,165,148,.55);outline-offset:2px}
+.reader .content details.rv{margin-top:2.2em;border:1px solid #d7e5ef;border-radius:14px;padding:14px 18px;background:#fbfdff}
+.reader .content details.rv>summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:1.05em}
+#rlb{position:fixed;inset:0;z-index:120;background:rgba(5,20,32,.88);display:none;align-items:center;justify-content:center;padding:28px}
+#rlb img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+#rlb button{position:absolute;top:16px;inset-inline-end:16px;padding:10px 16px}
+@media(max-width:900px){
+  .reader{flex-direction:column;gap:14px}
+  .rtoc{position:static;flex:none;width:100%;max-height:none;padding:6px 8px}
+  .rtoc .rt{display:none}
+  .rtoc summary{display:block;cursor:pointer;font-weight:800;color:var(--navy);padding:12px;min-height:44px}
+  .rtoc details:not([open]) a{display:none}
+  .rtoc details[open]{max-height:50vh;overflow:auto}
+  .reader .content{max-width:none}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){#rprog i{transition:none}}
