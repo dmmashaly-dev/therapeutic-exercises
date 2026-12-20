@@ -147,13 +147,13 @@
     </div>
 
     <div class="card gold">
-      <h2>🔐 Student Sign-In</h2>
-      <p class="muted">Enter the personal code given to you by your instructor.</p>
+      <h2>🔐 Sign In</h2>
+      <p class="muted">Students and instructors: enter your personal code.</p>
       <div class="login">
         <input id="code" placeholder="YOUR CODE" autocomplete="off">
         <button onclick="doLogin()">Sign In</button>
       </div>
-      <p id="loginErr" class="err"></p>
+      <p id="loginErr" class="err" role="alert"></p>
     </div>
 
     <div class="alert" id="calAlertHome"></div>
@@ -172,16 +172,6 @@
       <h2>🗓️ Academic Calendar — Second Semester 1448/1449 AH</h2>
       <p class="muted">19 study weeks · 17 January – 24 June 2027 · Final exams in Week 19 (20–24 June 2027).</p>
       <div style="overflow-x:auto"><table class="cal" id="calTable"></table></div>
-    </div>
-
-    <div class="card">
-      <h2>👨‍🏫 Instructor / Admin Sign-In</h2>
-      <p class="muted">For Dr. Mohamed Mashaly only — student statistics, study time and test results.</p>
-      <div class="login">
-        <input id="adminCode" placeholder="ADMIN CODE" autocomplete="off">
-        <button onclick="doAdminLogin()">Admin Sign In</button>
-      </div>
-      <p id="adminErr" class="err"></p>
     </div>
   </section>
 
@@ -378,20 +368,15 @@ function renderCalendar(){
 }
 renderCalendar();
 
-function doAdminLogin(){
-  var code = document.getElementById('adminCode').value.trim();
-  if(!code){ document.getElementById('adminErr').textContent = 'Enter the admin code first.'; return; }
-  document.getElementById('code').value = code;
-  doLogin();
-}
 
+document.addEventListener("keydown",function(e){ if(e.key==="Enter" && document.activeElement && document.activeElement.id==="code") doLogin(); });
 function doLogin(){
   var code = document.getElementById('code').value.trim();
   if(!code){ document.getElementById('loginErr').textContent='Enter your code first.'; return; }
   loading(true); document.getElementById('loginErr').textContent='';
   google.script.run.withSuccessHandler(function(r){
     loading(false);
-    if(!r.ok){ document.getElementById('loginErr').textContent=r.error; var ae=document.getElementById('adminErr'); if(ae) ae.textContent=r.error; return; }
+    if(!r.ok){ document.getElementById('loginErr').textContent=r.error; return; }
     ME = { code: code.toUpperCase(), admin: r.admin, student: r.student || null };
     SETTINGS = r.settings || {};
     if(SETTINGS.logoUrl) document.getElementById('seal').innerHTML =

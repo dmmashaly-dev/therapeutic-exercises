@@ -16,7 +16,7 @@
     'The Official Course Book — Buraydah Colleges': 'الكتاب الرسمي للمقرر — كليات بريدة',
     '📚 5 Chapters + 2 Appendices': '📚 5 فصول + ملحقان', '🎬 30 Demonstration Videos': '🎬 30 فيديو توضيحي',
     '📝 49 Test Questions': '📝 49 سؤال اختبار', '📊 Study Dashboard': '📊 لوحة الدراسة',
-    '📖 About This Book': '📖 عن الكتاب', '🔐 Student Sign-In': '🔐 دخول الطالب',
+    '📖 About This Book': '📖 عن الكتاب', '🔐 Sign In': '🔐 تسجيل الدخول', 'Students and instructors: enter your personal code.': 'للطلاب والدكتور: أدخل كودك الشخصي.',
     '👨\u200d🏫 Instructor / Admin Sign-In': '👨\u200d🏫 دخول المشرف / الدكتور',
     'Enter the personal code given to you by your instructor.': 'أدخل الكود الشخصي الذي أعطاه لك الدكتور.',
     'Sign In': 'تسجيل الدخول', 'Admin Sign In': 'دخول المشرف', 'Sign Out': 'تسجيل الخروج',
