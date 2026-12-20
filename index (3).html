@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapeutic Exercises — Buraydah Colleges</title>
+<meta name="description" content="Therapeutic Exercises course platform — Buraydah Colleges, Physical Therapy Department. Dr. Mohamed Mashaly.">
+<style>
+  :root{--navy:#07263f;--blue:#0e5a8a;--teal:#12a594;--gold:#e8b93e;--ink:#16324a;--muted:#5b7488}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#e8f1f7,#f7fafc 420px);color:var(--ink)}
+  header{background:radial-gradient(900px 420px at 85% -60px,rgba(18,165,148,.55),transparent 60%),
+    radial-gradient(700px 380px at 8% -80px,rgba(232,185,62,.35),transparent 55%),
+    linear-gradient(135deg,#051c30,#0a3d63 55%,#0e5a8a);color:#fff;overflow:hidden}
+  .hero{max-width:1080px;margin:0 auto;padding:34px 18px 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+  .brand{display:flex;align-items:center;gap:14px}
+  .seal{width:86px;height:86px;flex:0 0 86px;border:3px double var(--gold);border-radius:50%;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);padding:6px;text-align:center}
+  .seal b{font-size:13px;letter-spacing:.6px}.seal span{font-size:11px;opacity:.92}.seal img{max-width:74px;max-height:74px}
+  .brand h3{margin:0;font-size:19px}.brand p{margin:2px 0 0;opacity:.88;font-size:14px}
+  header h1{margin:22px 0 8px;font-size:52px;line-height:1.05;letter-spacing:-.5px}
+  header h1 em{font-style:normal;color:#7fe3d2}
+  .heroSub{font-size:18px;line-height:1.6;opacity:.94;max-width:560px}
+  .heroStats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .heroStats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+    padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .coverCard{background:#fff;border-radius:20px;padding:12px;transform:rotate(2deg);
+    box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .coverCard img{width:100%;border-radius:14px;display:block}
+  .coverCard p{color:var(--navy);text-align:center;font-weight:700;margin:10px 4px 4px;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 14px 54px}
+  .card{background:#fff;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 6px 24px rgba(8,42,70,.09);
+    border-top:5px solid var(--teal)}
+  .card.gold{border-top-color:var(--gold)} .card.navy{border-top-color:var(--blue)}
+  h2{color:var(--navy);margin-top:0;font-size:26px} h3{color:var(--blue)}
+  .login{display:flex;gap:10px;flex-wrap:wrap}.login input{flex:1;min-width:200px;padding:14px;font-size:17px;
+    border:2px solid #b9cfdf;border-radius:12px;text-transform:uppercase}
+  .login input:focus{outline:3px solid rgba(18,165,148,.35);border-color:var(--teal)}
+  button{background:linear-gradient(135deg,#0066cc,#00a67e);font-size:17px;color:#fff;border:0;border-radius:12px;
+    padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(14,90,138,.3)}
+  button:hover{filter:brightness(1.08)} button:disabled{background:#9db4c4;cursor:not-allowed;box-shadow:none}
+  button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+  .err{color:#b00020;font-weight:600}.ok{color:#137333;font-weight:600}
+  .chapGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .chapCard{border:1px solid #dbe7f0;border-radius:16px;overflow:hidden;background:#fff;
+    box-shadow:0 4px 16px rgba(8,42,70,.07);display:flex;flex-direction:column}
+  .chapCard .imgWrap{position:relative}.chapCard img.cover{width:100%;height:180px;object-fit:cover;display:block;background:#eef3f7}
+  .chapCard .no{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;font-weight:800;
+    padding:6px 12px;border-radius:999px;font-size:13px}
+  .chapCard .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .chapCard h3{margin:0;font-size:19px;color:var(--navy)}
+  .badge{background:#e3ecf3;color:var(--navy);border-radius:20px;padding:4px 12px;font-size:13px;white-space:nowrap;font-weight:600}
+  .badge.pass{background:#d7f0dd;color:#137333}.badge.lock{background:#f3e2e2;color:#8a2b2b}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:linear-gradient(160deg,#f2f8fb,#e6f4f1);border-radius:14px;padding:18px;text-align:center}
+  .stat b{display:block;font-size:27px;color:var(--navy)} .stat .ico{font-size:24px}
+  .bar{height:14px;background:#e3ecf3;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;
+    background:linear-gradient(90deg,var(--teal),#1a7f4b)}
+  .topics{color:#456;font-size:14px;margin:0;line-height:1.6}
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .links a{display:block;padding:14px;border:1px solid #d7e5ef;border-radius:14px;color:var(--navy);
+    text-decoration:none;background:linear-gradient(160deg,#fff,#f2f8fb)}
+  .links a:hover{border-color:var(--teal);transform:translateY(-2px)} .links small{display:block;color:var(--muted);margin-top:3px}
+  .videos,.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .video,.gimg{border:1px solid #d7e5ef;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff}
+  .video img,.gimg img{width:100%;height:170px;object-fit:cover;display:block;background:#eef3f7}
+  .video div,.gimg div{padding:11px}.video small,.gimg small{color:var(--muted)}
+  .content p{line-height:1.8;margin:11px 0;font-size:16.5px}
+  .content h3{margin:26px 0 8px;padding:8px 14px;background:linear-gradient(90deg,#e6f4f1,transparent);
+    border-left:5px solid var(--teal);border-radius:8px;color:var(--navy)}
+  .content li{line-height:1.75;margin:6px 0}
+  .tabs{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+  .tabs button{background:#eef5fa;color:var(--navy);box-shadow:none;border:2px solid #c9dcea}
+  .tabs button.active{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-color:transparent}
+  .pdfFrame{width:100%;height:82vh;border:0;border-radius:16px;box-shadow:0 8px 28px rgba(8,42,70,.2);background:#fff}
+  details.textBox{margin-top:18px;border:1px solid #d7e5ef;border-radius:14px;padding:14px 18px;background:#fbfdff}
+  details.textBox summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:17px}
+  .pageMark{display:inline-block;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;
+    padding:4px 12px;border-radius:999px;margin:26px 0 4px}
+  figure.bookImg{margin:16px auto;text-align:center;max-width:560px}
+  figure.bookImg img{max-width:100%;border-radius:14px;box-shadow:0 6px 20px rgba(8,42,70,.18);cursor:zoom-in}
+  figure.bookImg figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+  .q{border:1px solid #d7e5ef;border-radius:14px;padding:17px;margin:14px 0}.q label{display:block;padding:10px;border-radius:9px;cursor:pointer}
+  .q label:hover{background:#f2f7fb}.right{background:#e6f5ea!important}.wrong{background:#fdecec!important}
+  table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e3ecf3;padding:9px;text-align:left}
+  th{background:#eef5fa;color:var(--navy)}
+  .muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  #loading{display:none;text-align:center;padding:26px;font-size:18px;color:var(--navy);font-weight:700}
+  .alert{background:linear-gradient(160deg,#fff8e1,#fff2c9);border:2px solid var(--gold);border-radius:18px;padding:20px;margin:18px 0}
+  .alert h2{color:#7a5a00}.alert .big{font-size:22px;font-weight:800;color:var(--navy)}
+  .cal td.cur{background:#fff3c4;font-weight:700}.cal tr.holiday td{background:#eceff2;color:var(--muted)}
+  footer{background:linear-gradient(135deg,#051c30,#0a3d63);color:#fff;padding:30px 18px;margin-top:10px}
+  footer .inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#bfe0f5;text-decoration:none} footer .title{color:#7fe3d2}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}header h1{font-size:36px}.coverCard{max-width:340px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header>
+  <button id="langBtn" onclick="toggleLang()" style="position:fixed;top:14px;inset-inline-end:14px;z-index:99;padding:10px 18px;font-size:16px">🌐 العربية</button>
+<div class="hero">
+    <div>
+      <div class="brand">
+        <div class="seal" id="seal"><b>BURAYDAH</b><span>COLLEGES</span><span>كليات بريدة</span></div>
+        <div><h3>Buraydah Colleges</h3><p>Physical Therapy Department</p></div>
+      </div>
+      <h1>Therapeutic<br><em>Exercises</em></h1>
+      <p class="heroSub">Master the foundations of therapeutic exercise — range of motion,
+      stretching, joint mobilization and resistance training — with demonstration videos,
+      chapter tests and your own study dashboard.</p>
+      <p><b>Dr. Mohamed Mashaly, PhD</b> · Assistant Professor of Physical Therapy</p>
+      <div class="heroStats">
+        <span>📚 5 Chapters + 2 Appendices</span><span>🎬 30 Demonstration Videos</span>
+        <span>📝 49 Test Questions</span><span>📊 Study Dashboard</span>
+      </div>
+    </div>
+    <div class="coverCard"><img id="heroCover" alt="Therapeutic Exercises book cover">
+      <p>The Official Course Book — Buraydah Colleges</p></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="loading">Loading… please wait</div>
+
+  <!-- ======= HOME / LOGIN ======= -->
+  <section id="home">
+    <div class="card">
+      <h2>📖 About This Book</h2>
+      <p><b><i>Therapeutic Exercises</i></b> is a practical guide to exercise prescription in
+      physiotherapy practice. It explains the difference between general exercise and therapeutic
+      exercise — the systematic, planned performance of bodily movements, postures, or physical
+      activities designed to remediate or prevent impairments, improve, restore, or enhance
+      physical function, prevent or reduce health-related risk factors, and optimize overall
+      health, fitness, and sense of well-being.</p>
+      <p>The book takes the student step by step through the foundations of therapeutic exercise,
+      range of motion exercises, stretching, joint mobilization, and resistance training, with
+      clear hand-placement and procedure guidance for the upper extremity, lower extremity, and
+      spine. Each chapter ends with review questions and an MCQ test, and the techniques are
+      supported by demonstration videos throughout the book. Two appendices cover the fundamental
+      and derived starting positions and assignment topics for presentation.</p>
+      <p>On this platform you will study the book chapter by chapter, watch the demonstration
+      videos, and complete the test at the end of every chapter. Your dashboard records your
+      study time and your test results as you progress.</p>
+    </div>
+
+    <div class="card gold">
+      <h2>🔐 Student Sign-In</h2>
+      <p class="muted">Enter the personal code given to you by your instructor.</p>
+      <div class="login">
+        <input id="code" placeholder="YOUR CODE" autocomplete="off">
+        <button onclick="doLogin()">Sign In</button>
+      </div>
+      <p id="loginErr" class="err"></p>
+    </div>
+
+    <div class="alert" id="calAlertHome"></div>
+
+    <div class="card">
+      <h2>🗂️ Chapters of the Book</h2>
+      <div class="chapGrid" id="toc"></div>
+    </div>
+
+    <div class="card links">
+      <h2>🔗 References &amp; Useful Links</h2>
+      <div id="homeLinks"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗓️ Academic Calendar — Second Semester 1448/1449 AH</h2>
+      <p class="muted">19 study weeks · 17 January – 24 June 2027 · Final exams in Week 19 (20–24 June 2027).</p>
+      <div style="overflow-x:auto"><table class="cal" id="calTable"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>👨‍🏫 Instructor / Admin Sign-In</h2>
+      <p class="muted">For Dr. Mohamed Mashaly only — student statistics, study time and test results.</p>
+      <div class="login">
+        <input id="adminCode" placeholder="ADMIN CODE" autocomplete="off">
+        <button onclick="doAdminLogin()">Admin Sign In</button>
+      </div>
+      <p id="adminErr" class="err"></p>
+    </div>
+  </section>
+
+  <!-- ======= STUDENT DASHBOARD ======= -->
+  <section id="dash" style="display:none">
+    <div class="alert" id="calAlertDash"></div>
+    <div class="card">
+      <div class="row"><h2 id="welcome" style="margin:0"></h2>
+        <button class="ghost" onclick="logout()">Sign Out</button></div>
+      <p class="muted" id="dashSub"></p>
+      <div class="stats">
+        <div class="stat"><span class="ico">⏱️</span><b id="stTime">0m</b>Total study time</div>
+        <div class="stat"><span class="ico">🏆</span><b id="stPassed">0 / 5</b>Chapter tests passed</div>
+        <div class="stat"><span class="ico">📊</span><b id="stAvg">—</b>Average best score</div>
+        <div class="stat"><span class="ico">🎯</span><b id="stProgress">0%</b>Book progress</div>
+      </div>
+      <p></p><div class="bar"><i id="progressBar" style="width:0%"></i></div>
+      <p class="muted">Study the chapters in order. You must answer every question in each chapter
+      test, and pass it, before the next chapter opens.</p>
+      <p id="bookPdf"></p>
+    </div>
+    <div class="card"><h2>🗂️ Your Chapters</h2><div class="chapGrid" id="chapterList"></div></div>
+    <div class="card links"><h2>🔗 References &amp; Useful Links</h2><div id="dashLinks"></div></div>
+  </section>
+
+  <!-- ======= CHAPTER ======= -->
+  <section id="chapterView" style="display:none">
+    <div class="card">
+      <button class="ghost" onclick="backToDash()">← Back to Dashboard</button>
+      <h2 id="chTitle" style="margin-top:14px"></h2>
+      <p class="muted" id="chMeta"></p>
+      <p id="chPdf"></p>
+      <div class="tabs"><button id="tabText" class="active" onclick="showPane('text')">📄 النص والصور</button><button id="tabPdf" onclick="showPane('pdf')">📖 صفحات الكتاب PDF</button></div><div id="chPdfViewer" style="display:none"></div><div id="chVideos"></div>
+      <div id="chTextPane"><div class="content" id="chContent"></div></div>
+      <div id="chWritten"></div>
+      <div id="chQuizBox" style="margin-top:24px"></div>
+    </div>
+  </section>
+
+  <!-- ======= ADMIN ======= -->
+  <section id="admin" style="display:none">
+    <div class="card">
+      <div class="row"><h2 style="margin:0">Instructor Dashboard</h2>
+        <button class="ghost" onclick="logout()">Sign Out</button></div>
+      <p class="muted">Student statistics: study time, progress and best score in each chapter test.
+      Full details are also in the Results and Progress sheets.</p>
+      <div class="alert" id="calAlertAdmin"></div>
+      <div class="stats" id="adminStats"></div>
+      <h3 style="margin-top:22px">Statistics by Chapter</h3>
+      <div style="overflow-x:auto"><table id="adminChapterTable"></table></div>
+      <h3 style="margin-top:22px">Statistics by Student</h3>
+      <div style="overflow-x:auto"><table id="adminTable"></table></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <b style="font-size:19px">Dr. Mohamed Mashaly, PhD</b><br>
+      <span class="title">Assistant Professor of Physical Therapy</span><br>
+      <span>Physical Therapy Department — Buraydah Colleges</span>
+    </div>
+    <div>
+      📞 <a href="tel:+966597282027" dir="ltr">+966 59 728 2027</a><br>
+      ✉️ <a href="mailto:dmmashaly@gmail.com">dmmashaly@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="api.js"></script>
+<script>
+var CHAPTER_PDFS = {ch1:'pdfs/Chapter-1-Introduction.pdf',ch2:'pdfs/Chapter-2-Range-of-Motion.pdf',ch3:'pdfs/Chapter-3-Stretching.pdf',ch4:'pdfs/Chapter-4-Mobilization.pdf',ch5:'pdfs/Chapter-5-Resistance.pdf',app1:'pdfs/Appendix-1-Positions.pdf',app2:'pdfs/Appendix-2-Assignments.pdf'};
+var IMG = {"cover": "assets/img/cover_cover.jpg", "ch1a": "assets/img/cover_ch1a.jpg", "ch2a": "assets/img/cover_ch2a.jpg", "ch2b": "assets/img/cover_ch2b.jpg", "ch2c": "assets/img/cover_ch2c.jpg", "ch3a": "assets/img/cover_ch3a.jpg", "ch3b": "assets/img/cover_ch3b.jpg", "ch3c": "assets/img/cover_ch3c.jpg", "ch4a": "assets/img/cover_ch4a.jpg", "ch4b": "assets/img/cover_ch4b.jpg", "ch4c": "assets/img/cover_ch4c.jpg", "ch5a": "assets/img/cover_ch5a.jpg", "ch5b": "assets/img/cover_ch5b.jpg", "ch5c": "assets/img/cover_ch5c.jpg", "app1a": "assets/img/cover_app1a.jpg", "app1b": "assets/img/cover_app1b.jpg", "app1c": "assets/img/cover_app1c.jpg", "app2a": "assets/img/cover_app2a.jpg"};
+
+var CHAPTER_IMAGES = {
+  ch1:[['ch1a','Physical activity, exercise, therapeutic exercise & sport — book page 4']],
+  ch2:[['ch2a','Shoulder range of motion — book page 16'],['ch2b','Hip range of motion — book page 27'],['ch2c','Continuous passive motion (CPM) — book page 32']],
+  ch3:[['ch3a','Stretching — book page 35'],['ch3b','Types of stretching techniques — book page 40'],['ch3c','Hip stretching technique — book page 53']],
+  ch4:[['ch4a','Shoulder mobilization — book page 77'],['ch4b','Wrist & hand mobilization — book page 83'],['ch4c','Ankle mobilization — book page 97']],
+  ch5:[['ch5a','Resistance & balance training — book page 102'],['ch5b','Manual resistance: upper extremity — book page 115'],['ch5c','Manual resistance: lower extremity — book page 119']],
+  app1:[['app1a','Fundamental lying position — book page 126'],['app1b','Derived sitting position — book page 128'],['app1c','Derived arm position — book page 137']],
+  app2:[['app2a','Assignment topics for presentation — book page 142']]
+};
+var CHAPTER_COVER = {ch1:'ch1a',ch2:'ch2a',ch3:'ch3a',ch4:'ch4a',ch5:'ch5a',app1:'app1b',app2:'app2a'};
+document.getElementById('heroCover').src = IMG.cover;
+var ME = null, DASH = null, SETTINGS = {}, CURRENT_CH = null, studyTimer = null;
+
+var TOC = [
+  ['Chapter 1','Introduction to Therapeutic Exercise','Pages 3–15'],
+  ['Chapter 2','Range of Motion Exercises','Pages 16–34'],
+  ['Chapter 3','Stretching Exercises','Pages 35–60'],
+  ['Chapter 4','Mobilization','Pages 61–101'],
+  ['Chapter 5','Resistance Exercises','Pages 102–125'],
+  ['Appendix I','Fundamental & Derived Positions','Pages 126–141'],
+  ['Appendix II','Assignment Topics for Presentation','Page 142']
+];
+var TOC_COVERS = ['ch1a','ch2a','ch3a','ch4a','ch5a','app1b','app2a'];
+document.getElementById('toc').innerHTML = TOC.map(function(t,i){
+  return '<div class="chapCard"><div class="imgWrap"><img class="cover" src="'+IMG[TOC_COVERS[i]]+'" alt="">'+
+    '<span class="no">'+t[0]+'</span></div><div class="body"><h3>'+t[1]+'</h3>'+
+    '<span class="badge">'+t[2]+'</span></div></div>';
+}).join('');
+renderLinks('homeLinks', [
+  ['PT Courses — Telegram channel','Courses & physiotherapy resources','https://t.me/pt_courses'],
+  ['Physiopedia','Evidence-based physiotherapy knowledge base','https://www.physio-pedia.com']
+]);
+document.getElementById('code').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtTime(sec){ sec=Math.round(sec||0); var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60);
+  return h ? h+'h '+m+'m' : m+'m'; }
+function loading(on){ document.getElementById('loading').style.display = on?'block':'none'; }
+function show(id){ setTimeout(applyLang,50); ['home','dash','chapterView','admin'].forEach(function(x){
+  document.getElementById(x).style.display = (x===id?'block':'none'); }); window.scrollTo(0,0); }
+function renderLinks(elId, links){
+  document.getElementById(elId).innerHTML = (links||[]).map(function(l){
+    var inner = '<b>'+esc(l[0])+'</b>' + (l[1]?'<small>'+esc(l[1])+'</small>':'');
+    return l[2] ? '<a href="'+esc(l[2])+'" target="_blank" rel="noopener">'+inner+'</a>'
+                : '<a>'+inner+'</a>';
+  }).join('');
+}
+
+
+/* ===== Academic calendar: Second Semester 1448/1449 AH (2027) ===== */
+var CALENDAR = [
+  [1,'2027-01-17','2027-01-21',''],[2,'2027-01-24','2027-01-28',''],
+  [3,'2027-01-31','2027-02-04',''],[4,'2027-02-07','2027-02-11',''],
+  [5,'2027-02-14','2027-02-18','Ramadan'],[6,'2027-02-21','2027-02-25','Founding Day: 22 Feb'],
+  [0,'2027-02-26','2027-03-13','Eid al-Fitr holiday — classes resume Sun 14 Mar'],
+  [7,'2027-03-14','2027-03-18',''],[8,'2027-03-21','2027-03-25',''],
+  [9,'2027-03-28','2027-04-01',''],[10,'2027-04-04','2027-04-08',''],
+  [11,'2027-04-11','2027-04-15',''],[12,'2027-04-18','2027-04-22',''],
+  [13,'2027-04-25','2027-04-29',''],[14,'2027-05-02','2027-05-06',''],
+  [0,'2027-05-07','2027-05-22','Eid al-Adha holiday — classes resume Sun 23 May'],
+  [15,'2027-05-23','2027-05-27',''],[16,'2027-05-30','2027-06-03',''],
+  [17,'2027-06-06','2027-06-10',''],[18,'2027-06-13','2027-06-17',''],
+  [19,'2027-06-20','2027-06-24','Final exams — end of second semester']
+];
+function fmtDate(iso){
+  var d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function calendarStatus(){
+  var today = new Date(); today.setHours(0,0,0,0);
+  var cur = null, next = null;
+  CALENDAR.forEach(function(w){
+    var a = new Date(w[1]+'T00:00:00'), b = new Date(w[2]+'T23:59:59');
+    if(today >= a && today <= b) cur = w;
+    if(!next && today < a) next = w;
+  });
+  var exams = new Date('2027-06-20T00:00:00');
+  var daysToExams = Math.ceil((exams - today) / 86400000);
+  var html = '<h2>📅 Academic Week Alert</h2>';
+  if(cur && cur[0] > 0){
+    html += '<p class="big">You are now in Week ' + cur[0] + ' of 19 — Second Semester</p>' +
+      '<p>' + fmtDate(cur[1]) + ' to ' + fmtDate(cur[2]) +
+      (cur[3] ? ' · ' + esc(cur[3]) : '') + '</p>';
+  } else if(cur){
+    html += '<p class="big">' + esc(cur[3].split(' — ')[0]) + '</p>' +
+      '<p>' + fmtDate(cur[1]) + ' to ' + fmtDate(cur[2]) + ' · ' + esc(cur[3]) + '</p>';
+  } else if(next){
+    html += '<p class="big">Second Semester starts ' + fmtDate('2027-01-17') + ' (Week 1)</p>' +
+      '<p>Next: ' + (next[0] ? 'Week ' + next[0] : esc(next[3])) + ' — ' + fmtDate(next[1]) + '</p>';
+  } else {
+    html += '<p class="big">The second semester has ended.</p><p>Final exams were 20–24 June 2027.</p>';
+  }
+  if(daysToExams > 0) html += '<p><b>' + daysToExams + ' days</b> left until the final exams (20 June 2027). ' +
+    'Keep up with your chapters and tests every week.</p>';
+  if(next && cur) html += '<p class="muted">Coming next: ' +
+    (next[0] ? 'Week ' + next[0] + ' (' + fmtDate(next[1]) + ')' : esc(next[3]) + ' (' + fmtDate(next[1]) + ')') + '</p>';
+  return { html: html, current: cur };
+}
+function renderCalendar(){
+  var st = calendarStatus();
+  ['calAlertHome','calAlertDash','calAlertAdmin'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.innerHTML = st.html;
+  });
+  var today = new Date(); today.setHours(0,0,0,0);
+  document.getElementById('calTable').innerHTML =
+    '<tr><th>Week</th><th>From (Sunday)</th><th>To (Thursday)</th><th>Notes</th></tr>' +
+    CALENDAR.map(function(w){
+      var a = new Date(w[1]+'T00:00:00'), b = new Date(w[2]+'T23:59:59');
+      var isCur = today >= a && today <= b;
+      return '<tr class="' + (w[0] ? '' : 'holiday') + '">' +
+        '<td class="' + (isCur ? 'cur' : '') + '">' + (w[0] ? 'Week ' + w[0] + (isCur ? ' ← you are here' : '') : 'Holiday') + '</td>' +
+        '<td>' + fmtDate(w[1]) + '</td><td>' + fmtDate(w[2]) + '</td><td>' + esc(w[3]) + '</td></tr>';
+    }).join('');
+}
+renderCalendar();
+
+function doAdminLogin(){
+  var code = document.getElementById('adminCode').value.trim();
+  if(!code){ document.getElementById('adminErr').textContent = 'Enter the admin code first.'; return; }
+  document.getElementById('code').value = code;
+  doLogin();
+}
+
+function doLogin(){
+  var code = document.getElementById('code').value.trim();
+  if(!code){ document.getElementById('loginErr').textContent='Enter your code first.'; return; }
+  loading(true); document.getElementById('loginErr').textContent='';
+  google.script.run.withSuccessHandler(function(r){
+    loading(false);
+    if(!r.ok){ document.getElementById('loginErr').textContent=r.error; var ae=document.getElementById('adminErr'); if(ae) ae.textContent=r.error; return; }
+    ME = { code: code.toUpperCase(), admin: r.admin, student: r.student || null };
+    SETTINGS = r.settings || {};
+    if(SETTINGS.logoUrl) document.getElementById('seal').innerHTML =
+      '<img src="'+esc(SETTINGS.logoUrl)+'" alt="Buraydah Colleges">';
+    if(r.admin){ renderAdmin(r.dashboard); show('admin'); }
+    else { DASH = r.dashboard; renderDash(); show('dash'); }
+  }).withFailureHandler(function(e){ loading(false);
+    document.getElementById('loginErr').textContent = 'Something went wrong. Try again.'; })
+  .login(code);
+}
+function logout(){ stopStudyTimer(); ME=null; DASH=null; show('home'); }
+
+function renderDash(){
+  var s = ME.student;
+  document.getElementById('welcome').textContent = 'Welcome, ' + (s.name || 'Student');
+  document.getElementById('dashSub').textContent =
+    (s.academic ? 'Academic number: '+s.academic+' · ' : '') + 'Pass mark for every chapter test: ' + DASH.passPercent + '%';
+  document.getElementById('stTime').textContent = fmtTime(DASH.totalStudySeconds);
+  document.getElementById('stPassed').textContent = DASH.passedCount + ' / ' + DASH.testCount;
+  var scores = DASH.chapters.filter(function(c){return c.bestPercent!=null;})
+                           .map(function(c){return c.bestPercent;});
+  document.getElementById('stAvg').textContent = scores.length ?
+    Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length)+'%' : '—';
+  var pct = Math.round(DASH.passedCount*100/DASH.testCount);
+  document.getElementById('stProgress').textContent = pct+'%';
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('bookPdf').innerHTML = SETTINGS.bookPdfUrl ?
+    '<a href="'+esc(SETTINGS.bookPdfUrl)+'" target="_blank" rel="noopener"><button class="ghost">Open the Original Book PDF (with images)</button></a>' : '';
+  document.getElementById('chapterList').innerHTML = DASH.chapters.map(function(c){
+    var badge = c.passed ? '<span class="badge pass">✓ Passed · '+c.bestPercent+'%</span>'
+      : (!c.unlocked ? '<span class="badge lock">🔒 Locked — pass the previous test</span>'
+      : (c.bestPercent!=null ? '<span class="badge">Best: '+c.bestPercent+'% · try again</span>'
+      : '<span class="badge">Not started</span>'));
+    var label = c.appendix ? c.title : c.title;
+    return '<div class="chapCard"><div class="imgWrap"><img class="cover" src="'+IMG[CHAPTER_COVER[c.id]]+'" alt="">'+
+      '<span class="no">'+(c.appendix?'Appendix':'Chapter '+c.no)+'</span></div><div class="body">'+
+      '<h3>'+esc(label)+'</h3><span class="badge">Book pages '+c.pages+'</span>'+
+      '<p class="topics">'+c.topics.map(esc).join(' · ')+'</p>'+
+      '<p class="topics">⏱️ Study time: <b>'+fmtTime(c.studySeconds)+'</b>'+
+      (c.videos.length?' · 🎬 '+c.videos.length+' videos':'')+
+      (c.quizCount?' · 📝 Test: '+c.quizCount+' questions':'')+
+      (c.attempts?' · Attempts: '+c.attempts:'')+'</p>'+badge+
+      '<button '+(c.unlocked?'':'disabled')+' onclick="openChapter(\''+c.id+'\')">'+
+      (c.unlocked?'▶ Open Chapter':'🔒 Locked')+'</button></div></div>';
+  }).join('');
+  renderLinks('dashLinks', DASH.links);
+}
+function backToDash(){ stopStudyTimer(); renderDash(); show('dash'); }
+
+function showPane(which){
+  document.getElementById('chTextPane').style.display = which==='text' ? 'block' : 'none';
+  document.getElementById('chPdfViewer').style.display = which==='pdf' ? 'block' : 'none';
+  document.getElementById('tabText').className = which==='text' ? 'active' : '';
+  document.getElementById('tabPdf').className = which==='pdf' ? 'active' : '';
+}
+function openChapter(id){
+  loading(true);
+  google.script.run.withSuccessHandler(function(r){
+    loading(false);
+    if(!r.ok){ alert(r.error); return; }
+    CURRENT_CH = r.chapter;
+    var c = r.chapter;
+    document.getElementById('chTitle').textContent =
+      (c.appendix ? c.title : 'Chapter '+c.no+' — '+c.title);
+    document.getElementById('chMeta').textContent =
+      'Book pages '+c.pages+' · Your study time in this chapter: '+fmtTime(c.studySeconds)+
+      (c.bestPercent!=null ? ' · Best test score: '+c.bestPercent+'%' : '');
+    var pdf = CHAPTER_PDFS[c.id];
+    document.getElementById('chPdf').innerHTML =
+      '<a href="'+pdf+'" target="_blank" rel="noopener"><button class="ghost">↗ Open Chapter PDF in a New Tab</button></a>';
+    document.getElementById('chPdfViewer').innerHTML =
+      ''+
+      '<iframe class="pdfFrame" src="'+pdf+'"></iframe>'+
+      '<p class="muted">The original printed pages: every image in its place, exactly as in the book.</p>';
+    document.getElementById('chVideos').innerHTML = c.videos.length ?
+      '<h3>🎬 Demonstration Videos ('+c.videos.length+')</h3><div class="videos">'+
+      c.videos.map(function(v){
+        var vid = (v[2].match(/[?&]v=([\w-]+)/)||[])[1] || '';
+        return '<a class="video" href="'+esc(v[2])+'" target="_blank" rel="noopener">'+
+          (vid?'<img src="https://img.youtube.com/vi/'+vid+'/hqdefault.jpg" alt="">':'')+
+          '<div><b>'+esc(v[0])+'</b><br><small>'+esc(v[1])+' · Watch on YouTube</small></div></a>';
+      }).join('')+'</div>' : '';
+    document.getElementById('chContent').innerHTML = r.blocks.map(function(b){
+      if(b.t==='page') return '<span class="pageMark">📄 '+esc(b.x)+'</span>';
+      if(b.t==='img') return '<figure class="bookImg"><img loading="lazy" src="'+b.x+'" alt="" '+
+        'onclick="window.open(this.src)"><figcaption>'+esc(b.cap||'')+' — tap to enlarge</figcaption></figure>';
+      if(b.t==='h') return '<h3>'+esc(b.x)+'</h3>';
+      if(b.t==='li') return '<li>'+esc(b.x)+'</li>';
+      return '<p>'+esc(b.x)+'</p>';
+    }).join('');
+    document.getElementById('chWritten').innerHTML = r.writtenReview.length ?
+      '<h3>Written Review Questions</h3><ol>'+r.writtenReview.map(function(q){
+        return '<li>'+esc(q)+'</li>'; }).join('')+'</ol>' : '';
+    document.getElementById('chQuizBox').innerHTML = c.quizCount ?
+      '<h3>📝 Chapter Test — '+c.quizCount+' questions</h3>'+
+      '<p class="muted">You must answer <b>all</b> questions. Pass mark: '+DASH.passPercent+
+      '%. Passing opens the next chapter.</p>'+
+      '<button onclick="startQuiz()">Start the Test</button><div id="quizArea"></div>'
+      : '<p class="ok">This appendix has no test.</p>';
+    show('chapterView'); showPane('text');
+    startStudyTimer(c.id);
+  }).withFailureHandler(function(){ loading(false); alert('Something went wrong. Try again.'); })
+  .getChapter(ME.code, id);
+}
+
+/* Study-time heartbeat: counts only while the chapter is open and visible. */
+function startStudyTimer(chapterId){
+  stopStudyTimer();
+  studyTimer = setInterval(function(){
+    if(document.visibilityState === 'visible' && ME && !ME.admin){
+      google.script.run.addStudyTime(ME.code, chapterId, 30);
+    }
+  }, 30000);
+}
+function stopStudyTimer(){ if(studyTimer){ clearInterval(studyTimer); studyTimer=null; } }
+
+function startQuiz(){
+  loading(true);
+  google.script.run.withSuccessHandler(function(r){
+    loading(false);
+    if(!r.ok){ alert(r.error); return; }
+    document.getElementById('quizArea').innerHTML =
+      r.questions.map(function(q,i){
+        return '<div class="q"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+
+          q.options.map(function(o,j){
+            return '<label><input type="radio" name="q'+i+'" value="'+j+'"> '+
+                   'ABCD'[j]+'. '+esc(o)+'</label>';
+          }).join('')+'</div>';
+      }).join('') +
+      '<p id="quizErr" class="err"></p>'+
+      '<button onclick="submitQuiz('+r.questions.length+')">Submit Test</button>';
+    document.getElementById('quizArea').scrollIntoView({behavior:'smooth'});
+  }).getQuiz(ME.code, CURRENT_CH.id);
+}
+function submitQuiz(total){
+  var answers = [], missing = 0;
+  for(var i=0;i<total;i++){
+    var sel = document.querySelector('input[name=q'+i+']:checked');
+    answers.push(sel ? Number(sel.value) : null);
+    if(!sel) missing++;
+  }
+  if(missing){
+    document.getElementById('quizErr').textContent =
+      'You still have '+missing+' unanswered question(s). Answer all questions before submitting.';
+    return;
+  }
+  loading(true);
+  google.script.run.withSuccessHandler(function(r){
+    loading(false);
+    if(!r.ok){ document.getElementById('quizErr').textContent=r.error; return; }
+    DASH = r.dashboard;
+    document.getElementById('quizArea').innerHTML =
+      '<div class="card" style="background:'+(r.passed?'#e6f5ea':'#fdecec')+'">'+
+      '<h3>Your result: '+r.score+' / '+r.total+' ('+r.percent+'%)</h3>'+
+      '<p>'+(r.passed ? 'Well done — you passed. The next chapter is now open on your dashboard.'
+                      : 'You need '+r.passPercent+'% to pass. Review the chapter and try again.')+'</p>'+
+      '<button onclick="backToDash()">Back to Dashboard</button></div>'+
+      r.review.map(function(x,i){
+        return '<div class="q"><b>'+(i+1)+'. '+esc(x.q)+'</b>'+
+          '<label class="'+(x.correct?'right':'wrong')+'">Your answer: '+esc(x.yourAnswer)+
+          (x.correct?' ✓':' ✗')+'</label>'+
+          (x.correct?'':'<label class="right">Correct answer: '+esc(x.correctAnswer)+'</label>')+
+          '</div>';
+      }).join('');
+    document.getElementById('quizArea').scrollIntoView({behavior:'smooth'});
+  }).submitQuiz(ME.code, CURRENT_CH.id, answers);
+}
+
+function renderAdmin(d){
+  var st = d.stats || {};
+  document.getElementById('adminStats').innerHTML =
+    '<div class="stat"><b>' + (st.totalStudents||0) + '</b>Total students</div>' +
+    '<div class="stat"><b>' + (st.started||0) + '</b>Started studying</div>' +
+    '<div class="stat"><b>' + (st.notStarted||0) + '</b>Not started yet</div>' +
+    '<div class="stat"><b>' + (st.finishedAll||0) + '</b>Passed all 5 tests</div>' +
+    '<div class="stat"><b>' + fmtTime(st.totalStudySeconds||0) + '</b>Total study time (all students)</div>' +
+    '<div class="stat"><b>' + fmtTime(st.averageStudySeconds||0) + '</b>Average study time / student</div>' +
+    '<div class="stat"><b>' + (st.averageScore==null?'—':st.averageScore+'%') + '</b>Average best score</div>';
+  document.getElementById('adminChapterTable').innerHTML =
+    '<tr><th>Chapter</th><th>Students attempted</th><th>Passed</th><th>Pass rate</th>' +
+    '<th>Average best</th><th>Total attempts</th><th>Total study time</th></tr>' +
+    (d.chapterStats||[]).map(function(c){
+      return '<tr><td><b>' + esc(c.title) + '</b></td><td>' + c.attempted + '</td><td>' + c.passed +
+        '</td><td>' + (c.passRate==null?'—':c.passRate+'%') + '</td><td>' +
+        (c.averageBest==null?'—':c.averageBest+'%') + '</td><td>' + c.totalAttempts +
+        '</td><td>' + fmtTime(c.totalStudySeconds) + '</td></tr>';
+    }).join('');
+  var head = '<tr><th>Student</th><th>Code</th><th>Academic No.</th><th>Total study</th>'+
+             '<th>Tests passed</th><th>Average best</th><th>Ch1</th><th>Ch2</th><th>Ch3</th><th>Ch4</th><th>Ch5</th></tr>';
+  var rows = d.students.map(function(s){
+    var cells = s.chapters.slice(0,5).map(function(c){
+      return '<td>'+(c.bestPercent==null?'—':c.bestPercent+'%')+
+             '<br><small class="muted">'+fmtTime(c.studySeconds)+'</small></td>';
+    }).join('');
+    return '<tr><td><b>'+esc(s.name)+'</b>'+(s.active?'':' <span class="badge lock">inactive</span>')+
+           '</td><td>'+esc(s.code)+'</td><td>'+esc(s.academic)+
+           '</td><td>'+fmtTime(s.totalStudySeconds)+'</td><td>'+s.passedCount+' / 5</td><td>'+
+           (s.averageBest==null?'—':s.averageBest+'%')+'</td>'+cells+'</tr>';
+  }).join('');
+  document.getElementById('adminTable').innerHTML = head + (rows ||
+    '<tr><td colspan="11">No students yet — add them in the Students sheet.</td></tr>');
+}
+</script>
+</body>
+</html>
